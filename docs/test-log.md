@@ -51,3 +51,17 @@ One entry per bench or vehicle session. Record what was tried, what happened and
 **Not yet verified:** Real CAN traffic, the bitrate and crystal setting on a real bus, an ECU response. The pin 16 (+12V) wire and the unused pigtail wires are still uninsulated. The 1k/2k divider on MCP2515 SO to GPIO 19 is not installed (no resistors yet).
 **Evidence:** Serial output of the no-bus run; tester sketch readings in the Serial Monitor.
 **Next:** Fresh log filename and CSV header; buy resistors, electrical tape and heat shrink; install the SO divider; insulate pin 16 and the unused wires; first vehicle session (parked, ignition on).
+
+### 2026-12-11 — vehicle: 2018 Mini Countryman S
+**Goal:** First vehicle connection: get a real RPM response.
+**Setup:** Standalone sketch `MCP2515-OLED-SD_car`, normal mode, 500 kbit/s, 8 MHz crystal, request on 0x7DF. MCP2515 SO divider not installed.
+**Result:** RPM read 0 with the engine off, then live RPM at idle that followed the throttle when revved.
+**Evidence:** Live readings during the session.
+**Next:** Log a real drive.
+
+### 2026-12-13 — vehicle: 2018 Mini Countryman S
+**Goal:** First logged drive, running untethered.
+**Setup:** Same sketch, ESP32 powered from a USB battery pack, live RPM on the OLED. SO divider still not installed.
+**Result:** One continuous session of 37.9 minutes, 2,274 rows at one per second, no -1 rows. RPM was 0 for the first few seconds before the engine started; peak 4,417. Stopped a couple of times to adjust the unit on the floor. The jumper wiring is loose in places and tangles easily.
+**Evidence:** `/Mini_12_11.csv` on the SD card (includes earlier sessions), `docs/data/mini_drive_2026-12-13.csv`, `docs/img/mini_rpm_2026-12-13.png`.
+**Next:** Install the SO divider, add speed and coolant PIDs, secure the unit.

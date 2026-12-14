@@ -6,7 +6,27 @@ A standalone vehicle data logger that connects straight to a car's diagnostic CA
 
 The point is to speak the protocol directly instead of hiding it behind an ELM327 dongle. The firmware builds every ISO 15765-4 frame itself, validates each response byte by byte, and logs failures as data rather than dropping them.
 
-> **Status:** Fall 2026 semester project, in progress. Hardware is wired and the SD logging path works on the bench. The OBD-II protocol layer is unit-tested in CI. Vehicle testing is the next milestone. See the [roadmap](#roadmap) below.
+> **Status:** Fall 2026 semester project, in progress. A standalone [bench sketch](bench/MCP2515-OLED-SD_car) has made the first vehicle connection and logged a first drive (engine RPM only) on a 2018 Mini Countryman S. The OBD-II protocol layer is unit-tested in CI. Running the full PlatformIO firmware on a car is still ahead. See the [roadmap](#roadmap) below.
+
+## Why I built this
+
+I wanted a real project that showed what I could do with a microcontroller, and I hadn't gotten my hands on one yet. So I took things into my own hands and made something useful. It started with my 2018 Volkswagen Tiguan.
+
+## First drive
+
+8pm on a Sunday in El Paso, the city I grew up in. The roads were empty and the moon was low. It was nice to drive there again, albeit missing the car that started this project. Oddly enough, I also came across about five other Minis. The logger ran for 38 minutes straight.
+
+![Engine RPM from the first logged drive](docs/img/mini_rpm_2026-12-13.png)
+
+Recorded by the [bench sketch](bench/MCP2515-OLED-SD_car), one row per second ([data](docs/data/mini_drive_2026-12-13.csv)).
+
+## First setback
+
+The wiring was my first real setback. I realized my voltmeter didn't come with batteries, and in the middle of finals season, going to get more was too much of an inconvenience. So I took my ESP32 and wrote code that reads whether a pin is high or low, and used it as a continuity tester. That let me color code the wires and get a good grasp on which pins did what, on the OBD-II port and also on my ESP32, SD card and MCP2515.
+
+## Still rough
+
+The wiring is still the weak spot. If, god forbid, it came undone, reconnecting everything would be a real pain. Some jumpers don't sit well, and the whole apparatus is unstable, janky and prone to getting caught in a jumble of cords. Those are prototype problems, and fixing them is on the list.
 
 ---
 
@@ -68,7 +88,7 @@ ms,pid,name,value,unit,ecu,raw_hex,status
 | MCP2515 + TJA1050 module | CAN controller + transceiver | SPI |
 | OBD-II male pigtail | Physical tap into the diagnostic port | CAN-H/L, 12V, GND |
 | microSD breakout + card | Data storage | SPI (shared bus) |
-| SSD1306 0.96" two-color OLED (128×64) | Live readout *(wired and verified on the bench; logger integration planned)* | I²C |
+| SSD1306 0.96" two-color OLED (128×64) | Live readout *(shows live RPM in the car from the bench sketch; logger firmware integration planned)* | I²C |
 | NEO-6M GPS | Position and speed reference *(planned)* | UART |
 | Buck converter 12V→5V + inline 1–2 A fuse | Vehicle power *(planned)* | — |
 
@@ -113,7 +133,7 @@ Pin assignments live in [`firmware/include/config.h`](firmware/include/config.h)
 
 ## Test vehicles
 
-Development started on a 2018 VW Tiguan (EA888 Gen 3, Aisin 8-speed), which has since been retired. Vehicle testing continues on a borrowed car. Every US-market car from model year 2008 on is required to support ISO 15765-4 CAN on OBD-II pins 6/14, so the firmware is vehicle-agnostic. Each session goes in [`docs/test-log.md`](docs/test-log.md).
+Development started on a 2018 VW Tiguan (EA888 Gen 3, Aisin 8-speed), which has since been retired. Vehicle testing continues on a 2018 Mini Countryman S. Every US-market car from model year 2008 on is required to support ISO 15765-4 CAN on OBD-II pins 6/14, so the firmware is vehicle-agnostic. Each session goes in [`docs/test-log.md`](docs/test-log.md).
 
 ## Build and test
 
@@ -149,12 +169,12 @@ pio device monitor             # 115200 baud
 - [x] OBD-II protocol layer + unit tests in CI
 - [x] Logger firmware: loopback self-test, PID polling, CSV logging
 - [x] MCP2515 loopback verified on hardware
-- [x] OBD-II pigtail wired to MCP2515 (continuity-verified on the bench; no vehicle connection yet)
-- [ ] First vehicle connection: RPM request → real response
+- [x] OBD-II pigtail wired to MCP2515 (continuity-verified)
+- [x] First vehicle connection: RPM request → real response
 - [ ] Full PID set logged during an idle session
 - [x] OLED wired and verified on the bench (I²C scan finds `0x3C`, text renders)
 - [x] Combined bench sketch: MCP2515 loopback + OLED + SD, one row per second read back over Serial
-- [ ] OLED live display
+- [x] OLED live display (bench sketch)
 - [ ] GPS position/speed logged alongside CAN data
 - [ ] Self-powered from the vehicle (fused 12V + buck converter)
 - [ ] Logged drive + plotted dataset (RPM / speed / coolant over time)
