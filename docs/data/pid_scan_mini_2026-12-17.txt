@@ -1,0 +1,109 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+CAN Initialized!
+PID 0x01 is supported
+PID 0x02 is NOT supported
+PID 0x03 is supported
+PID 0x04 is supported
+PID 0x05 is supported
+PID 0x06 is supported
+PID 0x07 is supported
+PID 0x08 is NOT supported
+PID 0x09 is NOT supported
+PID 0x0A is NOT supported
+PID 0x0B is supported
+PID 0x0C is supported
+PID 0x0D is supported
+PID 0x0E is supported
+PID 0x0F is supported
+PID 0x10 is supported
+PID 0x11 is supported
+PID 0x12 is NOT supported
+PID 0x13 is supported
+PID 0x14 is NOT supported
+PID 0x15 is supported
+PID 0x16 is NOT supported
+PID 0x17 is NOT supported
+PID 0x18 is NOT supported
+PID 0x19 is NOT supported
+PID 0x1A is NOT supported
+PID 0x1B is NOT supported
+PID 0x1C is supported
+PID 0x1D is NOT supported
+PID 0x1E is NOT supported
+PID 0x1F is supported
+PID 0x20 is supported
+PID 0x21 is supported
+PID 0x22 is NOT supported
+PID 0x23 is supported
+PID 0x24 is NOT supported
+PID 0x25 is NOT supported
+PID 0x26 is NOT supported
+PID 0x27 is NOT supported
+PID 0x28 is NOT supported
+PID 0x29 is NOT supported
+PID 0x2A is NOT supported
+PID 0x2B is NOT supported
+PID 0x2C is NOT supported
+PID 0x2D is NOT supported
+PID 0x2E is supported
+PID 0x2F is supported
+PID 0x30 is supported
+PID 0x31 is supported
+PID 0x32 is NOT supported
+PID 0x33 is supported
+PID 0x34 is supported
+PID 0x35 is NOT supported
+PID 0x36 is NOT supported
+PID 0x37 is NOT supported
+PID 0x38 is NOT supported
+PID 0x39 is NOT supported
+PID 0x3A is NOT supported
+PID 0x3B is NOT supported
+PID 0x3C is supported
+PID 0x3D is NOT supported
+PID 0x3E is NOT supported
+PID 0x3F is NOT supported
+PID 0x40 is supported
+PID 0x41 is supported
+PID 0x42 is supported
+PID 0x43 is supported
+PID 0x44 is supported
+PID 0x45 is supported
+PID 0x46 is supported
+PID 0x47 is supported
+PID 0x48 is NOT supported
+PID 0x49 is supported
+PID 0x4A is supported
+PID 0x4B is NOT supported
+PID 0x4C is supported
+PID 0x4D is NOT supported
+PID 0x4E is NOT supported
+PID 0x4F is NOT supported
+PID 0x50 is NOT supported
+PID 0x51 is supported
+PID 0x52 is NOT supported
+PID 0x53 is NOT supported
+PID 0x54 is NOT supported
+PID 0x55 is NOT supported
+PID 0x56 is supported
+PID 0x57 is NOT supported
+PID 0x58 is NOT supported
+PID 0x59 is NOT supported
+PID 0x5A is NOT supported
+PID 0x5B is NOT supported
+PID 0x5C is supported
+PID 0x5D is NOT supported
+PID 0x5E is NOT supported
+PID 0x5F is NOT supported
+PID 0x60 is NOT supported
+Done
