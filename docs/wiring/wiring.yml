@@ -1,0 +1,66 @@
+# CAN logger wiring. Edit this file, then run:  wireviz wiring.yml
+# Wire colors: the OBD pigtail colors are the real ones. All other colors only mark the signal.
+metadata:
+  title: CAN logger wiring (2026-12-17)
+
+connectors:
+  OBD:
+    type: OBD-II pigtail
+    pins: [6, 14, 4, 5, 16]
+    pinlabels: [CAN-H, CAN-L, chassis GND, "signal GND (CAP IT)", "+12V LIVE (CAP IT)"]
+  ESP:
+    type: ESP32 DevKit
+    pinlabels: [VIN 5V, 3V3, GND, GPIO18 SCK, GPIO23 MOSI, GPIO19 MISO, GPIO5, GPIO15, GPIO33 SDA, GPIO32 SCL, GPIO25]
+  MCP:
+    type: MCP2515 + TJA1050
+    pinlabels: [VCC, GND, SCK, SI, SO, CS, CAN-H, CAN-L]
+    notes: 120 ohm jumper OFF
+  SD:
+    type: microSD module
+    pinlabels: [VCC, GND, SCK, MOSI, MISO, CS]
+  OLED:
+    type: SSD1306 OLED
+    pinlabels: [VCC, GND, SDA, SCL]
+    notes: 3V3 only, not 5V
+  R1:
+    type: 1k resistor
+    pinlabels: [SO side, GPIO19 side]
+  R2:
+    type: 2k resistor
+    pinlabels: [GPIO19 side, GND side]
+  SW:
+    type: 30-040 push button
+    subtype: TO INSTALL
+    pinlabels: [leg A, leg B]
+
+cables:
+  CAN: {colors: [GN, BNWH]}
+  OGND: {colors: [OG]}
+  PWR5: {colors: [RD, RD]}
+  PWR3: {colors: [VT]}
+  GNDW: {colors: [BK, BK, BK, BK, BK]}
+  SPI_CAN: {colors: [YE, BU, WH]}
+  SPI_SD: {colors: [YE, BU, GY, PK]}
+  SO: {colors: [GY]}
+  NODE: {colors: [GY, GY]}
+  I2C: {colors: [TQ, BN]}
+  BTN: {colors: [OL]}
+
+connections:
+  - [OBD: [6, 14], CAN: [1, 2], MCP: [CAN-H, CAN-L]]
+  - [OBD: [4], OGND: [1], ESP: [GND]]
+  - [ESP: [VIN 5V], PWR5: [1], MCP: [VCC]]
+  - [ESP: [VIN 5V], PWR5: [2], SD: [VCC]]
+  - [ESP: [3V3], PWR3: [1], OLED: [VCC]]
+  - [ESP: [GND], GNDW: [1], MCP: [GND]]
+  - [ESP: [GND], GNDW: [2], SD: [GND]]
+  - [ESP: [GND], GNDW: [3], OLED: [GND]]
+  - [ESP: [GND], GNDW: [4], R2: [GND side]]
+  - [ESP: [GND], GNDW: [5], SW: [leg B]]
+  - [ESP: [GPIO18 SCK, GPIO23 MOSI, GPIO5], SPI_CAN: [1, 2, 3], MCP: [SCK, SI, CS]]
+  - [ESP: [GPIO18 SCK, GPIO23 MOSI, GPIO19 MISO, GPIO15], SPI_SD: [1, 2, 3, 4], SD: [SCK, MOSI, MISO, CS]]
+  - [MCP: [SO], SO: [1], R1: [SO side]]
+  - [ESP: [GPIO19 MISO], NODE: [1], R1: [GPIO19 side]]
+  - [ESP: [GPIO19 MISO], NODE: [2], R2: [GPIO19 side]]
+  - [ESP: [GPIO33 SDA, GPIO32 SCL], I2C: [1, 2], OLED: [SDA, SCL]]
+  - [ESP: [GPIO25], BTN: [1], SW: [leg A]]
